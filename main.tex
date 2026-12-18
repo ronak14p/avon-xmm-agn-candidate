@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143E55}
+\definecolor{warm}{HTML}{AC401E}
+\usepackage[colorlinks=true,urlcolor=ink,pdftitle={An unclassified X-ray source in XXL South},pdfauthor={Ronak Patel}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}AVON LABS \quad / \quad ARCHIVAL ASTRONOMY}
+\fancyhead[R]{\small\sffamily 18 DEC 2026}
+\fancyfoot[L]{\footnotesize Ronak Patel \quad $\cdot$ \quad Candidate report 1.0}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\captext}[1]{\par{\small\color{ink}#1}\par}
+\newcommand{\target}{\texttt{AVON-Q-J233436-563336}}
+\newcommand{\flux}{\mathrm{erg\,cm^{-2}\,s^{-1}}}
+\begin{document}
+{\LARGE\bfseries\sffamily\color{ink}An unclassified X-ray source in XXL South\par}
+{\large\sffamily A spectroscopic target from 4XMM, Gaia and WISE\par}
+\medskip
+\textbf{Ronak Patel} \quad Avon Labs
+
+\head{Abstract}
+A search of 13,659 4XMM-DR12 entries in seven southern fields leaves one isolated optical counterpart for follow-up. Gaia DR3 6495789833611932416 lies $0.25''$ from the X-ray centroid and has astrometry consistent with zero parallax and proper motion. Two XMM detections, faint optical photometry and moderately red AllWISE colors motivate an active galactic nucleus (AGN) hypothesis. CatWISE gives a bluer color. The XXL survey already records the X-ray source and possible photometric counterparts. We find no spectroscopic redshift in its southern counterpart table and no match within $10''$ in the checked SIMBAD snapshot or Milliquas v8. The internal Avon identifier describes a classification target. The evidence establishes neither a new source nor a confirmed quasar.
+
+\head{1 \quad Candidate catalog}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Internal identifier} & \textbf{\target}\\
+\midrule
+ICRS position, degrees & $353.65162649,\ -56.56019279$\\
+Gaia DR3 source identifier & \texttt{6495789833611932416}\\
+XMM-Newton / XXL & 4XMM J233436.3$-$563336 / 3XLSS 320132\\
+AllWISE & J233436.40$-$563337.0\\
+CatWISE2020 & J233436.37$-$563336.5\\
+$G$, $G_{\rm BP}-G_{\rm RP}$ & $20.952,\ 0.882$ mag\\
+$W1$, $W2$ (AllWISE) & $16.617\pm0.074,\ 16.016\pm0.143$ mag\\
+$F_{0.2\text{--}12\,\mathrm{keV}}$ & $(5.10\pm0.56)\times10^{-14}\ \flux$\\
+Parallax & $+0.022\pm1.315$ mas\\
+$(\mu_{\alpha *},\mu_\delta)$ & $(+0.475\pm1.322,-2.057\pm1.689)$ mas yr$^{-1}$\\
+Joint $\chi^2_3$, upper-tail probability & $1.488,\ 0.685$\\
+Priority score / rank & 4.936 / 1 of 1 retained\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Table 1. Positions use the Gaia ICRS axes and epoch J2016.0. Under the tested stationary-source hypothesis the J2000.0 position is identical. The name truncates sexagesimal seconds. Its precision is a naming convention. Avon designations have no official IAU status.}
+
+\head{Interpretation}
+The Gaia combined classifier assigns only 0.039 probability to the quasar class. The candidate is absent from Gaia's QSO and galaxy candidate lists. Its faintness and astrometric uncertainties allow stellar alternatives. The 4XMM hardness ratios are $+0.109$, $-0.086$, $-0.445$ and $-0.426$ from low to high energies. They describe a softening spectrum at higher energies. We do not infer a spectral model from these ratios.
+\newpage
+\head{2 \quad Field selection and positional matching}
+We searched seven cones with $(\alpha,\delta;r)$ in degrees, indexed 0 to 6 in order.
+$(60,-50;2)$, $(90,-45;2)$, $(120,-45;1)$, $(45,-55;2.5)$, $(125,-41;1)$, $(35,-5;2)$, $(352,-55;2)$. We added the last two regions for their dense XMM coverage after finding prior AGN indications in the eROSITA sample. The design and cuts are exploratory. They cannot establish population frequencies.
+
+We queried the slim 4XMM-DR12 table in VizieR (IX/68). Field 4 returned no XMM rows. We kept entries with zero extent, summary flag zero, detection likelihood at least 12 and positive broad-band flux. Chord distances between unit vectors approximate great-circle separations on these arcsecond scales. We required the nearest AllWISE source within $3''$, a second no closer than $10''$ from XMM, and a Gaia source within $0.8''$ of WISE with no second Gaia entry inside $6''$ of WISE.
+
+AllWISE sources must have zero extension and contamination flags, A quality in W1, A or B in W2 and $W1-W2>0.35$ mag. This permissive cut admits host-dominated systems and stars. We rejected duplicated Gaia entries and required a parallax solution and RUWE below 1.5. For the standardized parallax and two proper motions $z$, we reconstructed the correlation matrix $R$ from all three Gaia coefficients and retained $z^\mathsf{T}R^{-1}z\le7.815$. The nominal 95\% consistency test uses catalog errors without systematic inflation or a parallax zero-point correction. A large tail probability cannot establish extragalactic origin.
+
+\includegraphics[width=\linewidth]{matches.pdf}
+\captext{Figure 1. Left, the 565 astrometrically consistent matches before catalog vetoes. Orange marks the candidate with formal flux and color errors, assuming independent band errors. Right, catalog centroids relative to Gaia. East is left. Centroid offsets omit positional uncertainties.}
+
+\head{Selection accounting}
+Of 13,659 entries, 7,886 pass X-ray cuts, 822 pass positional and infrared cuts, and 565 pass astrometry. Two pass the first catalog screen. The second, 4XMM J232820.4$-$540051, has a neighbor inside $3''$ in CatWISE and an XXL redshift of 0.0978. We exclude it. Machine-readable tables retain the rejection reasons.
+\newpage
+\head{3 \quad Chance alignments and ranking}
+For the surface density $\rho$ of AllWISE entries passing the infrared cuts in each field, the uniform Poisson approximation gives $P(<r)=1-\exp(-\pi\rho r^2)$. We use the solid angle of the infrared cone, whose radius exceeds the X-ray cone by $0.02^\circ$. In field 6, 29,561 qualifying infrared sources imply $\rho=1.780\times10^{-4}$ arcsec$^{-2}$. At the measured XMM--WISE separation of $0.5043''$, $P=1.42\times10^{-4}$ per random position.
+
+We displaced every XMM position 200 times, uniformly in area over an annulus of radii 25--60 arcsec, with independent directions and fixed seeds. The margin includes the widest match radius. Of 2,731,800 controls, 404, 1,525 and 13,410 landed within $0.5'',1''$ and $3''$ of a qualifying infrared source. The last rate implies about 67 chance neighbors across the original search before quality and astrometric cuts. Even at $0.5''$ we expect about two across the search. Reused sky regions, clustering and the targeted XMM footprint limit independence. These are background rates for the positional step alone. They do not measure the final false-discovery fraction or the probability of an AGN.
+\medskip
+
+\includegraphics[width=\linewidth]{controls.pdf}
+\captext{Figure 2. Shifted-position frequencies compared with field-density predictions in the two largest XMM samples. The tests use the same color and quality cuts. Differences can arise from spatial structure and selection.}
+
+\head{Priority score}
+We define a dimensionless exploratory anomaly score
+\[
+ S=-\log_{10}P(<r)+\log_{10}\!\left[ F_X/(10^{-14}\,\flux)\right]+0.4(G-20).
+\]
+It rewards close matches and large X-ray flux relative to optical brightness. Weights are heuristic. No inference should depend on this score as a significance or class probability. The eROSITA comparisons use a different passband and should be ranked separately.
+
+\head{4 \quad Prior classifications}
+The nearest SIMBAD snapshot entry and nearest Milliquas v8 entry are each $56.97''$ away. The nearest Assef R90 and C75 entries are $57.00''$ and $45.47''$ away. We vetoed all four lists within $10''$ and excluded Gaia QSO candidates. ATNF v2.9.0 (4,503 entries) and McGill (31 rows) have nearest positions at $1.137^\circ$ and $17.964^\circ$, well outside the $60''$ veto. We converted ecliptic-only pulsar coordinates to ICRS. These checks give no evidence for a magnetar identification.
+\newpage
+\head{5 \quad What the archives establish}
+VizieR IX/52 links 3XLSS J233436.3$-$563336 to photometric detections. Its southern counterpart rows have blank spectroscopic redshifts and zero star and AGN1000 flags. This leaves the physical classification unresolved within these checks. A previous WISE association and the X-ray detection are already public. The closest eRASS1 Main entry is $64.9''$ away. Different survey depths and bandpasses preclude a variability claim.
+
+The Gaia and AllWISE positions differ by $0.37''$. The next Gaia source is $40.1''$ from AllWISE. CatWISE resolves a source $0.19''$ from Gaia and its next entry at $7.57''$. AllWISE gives only limits at W3 and W4. The AllWISE color $W1-W2=0.601\pm0.161$ mag falls below the standard AGN cut of $W1-W2\ge0.8$ mag from Stern et al. (2012), who tested it to $W2=15.0$ mag, about one magnitude brighter than this source. The CatWISE profile-fit color of 0.302 mag would fail our AllWISE threshold. The catalogs share exposures, so the difference is not an independent variability test. Optical or infrared blending below the catalog resolution remains possible.
+
+\head{Independent eROSITA screen}
+Across fields 0--4 we also searched 4,431 eRASS1 Main detections. We required unextended, unflagged sources with likelihood at least 12, matched within $4''$ to clean AllWISE sources with A/A and A or B quality in W3, $W1-W2\ge0.60$ and $2<W2-W3<4$. We tightened the Gaia radius to $0.7''$ and RUWE to 1.4. Of 252 stationary matches, three cleared the initial catalog vetoes. All three had both prior AGN color flags in the Salvato et al. Legacy Survey table. We release them as comparisons without Avon names.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+1eRASS & Gaia DR3 & $W1-W2$ & $F_{0.2\text{--}2.3}$\\
+\midrule
+J030930.3$-$563506 & 4727569806646646912 & 0.613 & 5.72\\
+J040731.3$-$484505 & 4830597168610576256 & 0.649 & 3.86\\
+J025248.1$-$545729 & 4740709619138647808 & 0.674 & 4.68\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\captext{Table 2. Excluded comparisons. Fluxes are in $10^{-14}\,\flux$ and colors in Vega magnitudes.}
+
+\head{Follow-up and coverage}
+An optical spectrum should test for broad emission lines, narrow-line ratios and stellar features. Inspect the XMM event data and centroid uncertainties before assigning the X-ray flux to the Gaia source. Deeper imaging can resolve host structure. No radio jet, magnetic field or periodicity is established. The SIMBAD screen uses a \href{https://huggingface.co/datasets/phanerozoic/SIMBAD}{28 October 2026 Harvard-mirror harvest}. Live queries at the target position timed out. Catalog gaps, subsequent classifications and unpublished spectroscopy preclude a global novelty claim.
+
+{\footnotesize\textbf{Data credits.} \href{https://gea.esac.esa.int/tap-server/tap/}{ESA Gaia DR3 and DPAC}. XMM-Newton SSC (4XMM-DR12). \href{https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=IX/52}{Chiappetti et al. (2018), XXL DR2}. AllWISE and CatWISE2020. Assef et al. (2018). \href{https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/294}{Flesch (2023)}. \href{https://erosita.mpe.mpg.de/dr1/AllSkySurveyData_dr1/Catalogues_dr1/}{Merloni et al. (2024) and Salvato et al. (2025)}. CDS SIMBAD and VizieR, \href{https://www.atnf.csiro.au/research/pulsar/psrcat/}{ATNF} and \href{https://www.physics.mcgill.ca/~pulsar/magnetar/main.html}{McGill}. Full queries and source hashes accompany the paper. CC BY 4.0.}
+\newpage
+\head{References}
+\begingroup
+\small\raggedright
+\setlength{\parskip}{6pt}
+\newcommand{\entry}[3]{\par\hangindent=1.4em\textbf{#1} #2. \href{https://doi.org/#3}{doi:#3}\par}
+\entry{Assef, R. J., et al. (2018).}{The WISE AGN Catalog. ApJS, 234, 23}{10.3847/1538-4365/aaa00a}
+\entry{Chiappetti, L., et al. (2018).}{The XXL Survey. XXVII. The 3XLSS point source catalogue. A\&A, 620, A3}{10.1051/0004-6361/201731880}
+\hangindent=1.4em\textbf{Cutri, R. M., et al. (2013).} \href{https://wise2.ipac.caltech.edu/docs/release/allwise/expsup/}{Explanatory Supplement to the AllWISE Data Release Products}. IPAC, Caltech. AllWISE Source Catalog, \href{https://doi.org/10.26131/IRSA1}{doi:10.26131/IRSA1}.\par
+\entry{Flesch, E. W. (2023).}{The Million Quasars (Milliquas) Catalogue, v8. Open Journal of Astrophysics, 6, 49}{10.21105/astro.2308.01505}
+\entry{Gaia Collaboration, Vallenari, A., et al. (2023).}{Gaia Data Release 3. Summary of the content and survey properties. A\&A, 674, A1}{10.1051/0004-6361/202243940}
+\entry{Manchester, R. N., Hobbs, G. B., Teoh, A., \& Hobbs, M. (2005).}{The Australia Telescope National Facility Pulsar Catalogue. AJ, 129, 1993--2006}{10.1086/428488}
+\entry{Marocco, F., et al. (2021).}{The CatWISE2020 Catalog. ApJS, 253, 8}{10.3847/1538-4365/abd805}
+\entry{Merloni, A., et al. (2024).}{The SRG/eROSITA all-sky survey. First X-ray catalogues and data release of the western Galactic hemisphere. A\&A, 682, A34}{10.1051/0004-6361/202347165}
+\entry{Ochsenbein, F., Bauer, P., \& Marcout, J. (2000).}{The VizieR database of astronomical catalogues. A\&AS, 143, 23--32}{10.1051/aas:2000169}
+\entry{Olausen, S. A., \& Kaspi, V. M. (2014).}{The McGill Magnetar Catalog. ApJS, 212, 6}{10.1088/0067-0049/212/1/6}
+\entry{Salvato, M., et al. (2025).}{Counterpart identification and classification for eRASS1 and characterisation of the active galactic nuclei content. A\&A, 704, A344}{10.1051/0004-6361/202556142}
+\entry{Stern, D., et al. (2012).}{Mid-infrared Selection of Active Galactic Nuclei with the Wide-field Infrared Survey Explorer. I. Characterizing WISE-selected Active Galactic Nuclei in COSMOS. ApJ, 753, 30}{10.1088/0004-637X/753/1/30}
+\entry{Webb, N. A., et al. (2020).}{The XMM-Newton serendipitous survey. IX. The fourth XMM-Newton serendipitous source catalogue. A\&A, 641, A136. Data used here: \href{https://cdsarc.cds.unistra.fr/viz-bin/cat/IX/68}{4XMM-DR12, VizieR IX/68}}{10.1051/0004-6361/201937353}
+\entry{Wenger, M., et al. (2000).}{The SIMBAD astronomical database. The CDS reference database for astronomical objects. A\&AS, 143, 9--22}{10.1051/aas:2000332}
+\entry{Wright, E. L., et al. (2010).}{The Wide-field Infrared Survey Explorer (WISE): Mission Description and Initial On-orbit Performance. AJ, 140, 1868--1881}{10.1088/0004-6256/140/6/1868}
+\endgroup
+\end{document}
